@@ -4,3 +4,5 @@ uvicorn[standard]
 openai
 python-dotenv
 pydantic
+pytest
+httpx
