@@ -15,18 +15,27 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
+      # Step 1: Download repository code
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      # Step 2: Install Python
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.11"
 
+      # Step 3: Install dependencies
       - name: Install dependencies
         run: |
           pip install -r requirements.txt
 
+      # Step 4: Check Python syntax
       - name: Validate Python syntax
         run: |
           python -m py_compile main.py
+
+      # Step 5: Execute Pytest
+      - name: Run automated tests
+        run: |
+          pytest -v test_main.py
